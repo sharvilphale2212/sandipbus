@@ -7,13 +7,13 @@ export function connectSocket(token) {
 
   const url = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
-  socket = io(url, {
-    auth: { token },
-    transports: ['websocket', 'polling'],
-    reconnection: true,
-    reconnectionAttempts: 10,
-    reconnectionDelay: 1000,
-  });
+  const io = new Server(server, {
+  cors: {
+    origin: allowedOrigins,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true
+  }
+});
 
   socket.on('connect', () => {
     console.log('🔌 Socket connected:', socket.id);
